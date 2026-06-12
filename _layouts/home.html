@@ -1,283 +1,439 @@
----
-layout: default
----
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srishti Chandana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
+</head>
+<body>
 
-<section class="tabbed-home">
-  <input type="radio" name="home-tab" id="tab-employment" class="tab-input" checked>
-  <input type="radio" name="home-tab" id="tab-projects" class="tab-input">
-  <input type="radio" name="home-tab" id="tab-education" class="tab-input">
+<!-- ════════════════════════════════════════════
+     INNER PAGES (must precede #home so CSS ~ sibling selector works)
+════════════════════════════════════════════ -->
 
-  <div class="tab-controls" role="tablist" aria-label="Home sections">
-    <label for="tab-employment" role="tab" class="tab-control">Employment</label>
-    <label for="tab-projects" role="tab" class="tab-control">Projects</label>
-    <label for="tab-education" role="tab" class="tab-control">Education</label>
+<!-- SOUTH ASIAN HISTORY -->
+<div id="pg-history" class="page">
+<div class="inner-page">
+
+  <a href="#home" class="back-link">Home</a>
+
+  <div class="page-title-block">
+    <div class="page-domain-label">South Asian History</div>
+    <h1 class="page-title">South Asian History</h1>
+    <p class="page-tagline">Trying to make medieval South India, specifically the Deccan, feel like a real, three-dimensional world: full of nuance, contradictions, and dynamism.</p>
   </div>
 
-  <div class="tab-panel panel-employment">
-    <section class="career-tree-section">
-      <div class="vertical-tree">
-        <section class="freelance-node">
-          <div class="freelance-grid">
-            {% for gig in site.data['work-history'].career_tree.freelance %}
-            <article class="job-card freelance-card">
-              <div class="card-header">
-                <div class="card-title">{{ gig.organization }}</div>
-                <div class="card-department">{{ gig.department }}</div>
-                <div class="card-role">{{ gig.title }}</div>
-                <div class="card-date">{{ gig.period }}</div>
-              </div>
-              <div class="card-details">
-                {% if gig.organization_description %}
-                <div class="card-block">
-                  <p class="block-text">{{ gig.organization_description }}</p>
-                </div>
-                {% endif %}
+  <article class="history-feature">
+    <div class="history-feature-img">
+      <img src="{{ '/assets/images/inscription_project_screenshot.png' | relative_url }}" alt="Epigraphia Carnatica interface">
+    </div>
+    <div class="history-feature-body">
+      <div class="history-feature-eyebrow">Project · In progress</div>
+      <h2 class="history-feature-title">
+        <a href="https://inscriptions-project.vercel.app/" target="_blank">Epigraphia Carnatica</a>
+      </h2>
+      <p class="history-feature-desc">Ancient South Indian elites loved writing things down on stone — land grants, war victories, declarations that helped legitimize their regimes and maybe even feel good about themselves. The best resources for an amateur historian are large, unwieldy compendiums like Epigraphia Carnatica and South Indian Inscriptions. My goal is to build a better way to explore this data: an interface where you can understand these inscriptions geographically, thematically, and historically.</p>
+      <a class="cta" href="https://inscriptions-project.vercel.app/" target="_blank">Explore the project&nbsp;</a>
+    </div>
+  </article>
 
-                {% if gig.my_role %}
-                <div class="card-block">
-                  <p class="block-text">{{ gig.my_role }}</p>
-                </div>
-                {% endif %}
+  <div class="section-head">Formal study</div>
 
-                {% if gig.key_skills %}
-                <div class="card-block">
-                  <div class="skills-wrap">
-                    {% for skill in gig.key_skills %}
-                    <span class="skill-pill">{{ skill }}</span>
-                    {% endfor %}
-                  </div>
-                </div>
-                {% endif %}
-              </div>
-            </article>
-            {% endfor %}
-          </div>
-        </section>
+  <div class="academic-entry">
+    <div class="acad-prog">MA in Global History</div>
+    <div class="acad-inst">University of Birmingham</div>
+    <div class="acad-date">2024 – Current</div>
+    <div class="theme-pills">
+      <span class="theme-pill">ancient &amp; medieval history</span>
+      <span class="theme-pill">south asia</span>
+      <span class="theme-pill">philosophy</span>
+    </div>
+  </div>
 
-        <section class="branch-node">
-          <div class="branch-label">Transition to Freelance Work</div>
-        </section>
+</div>
+</div><!-- /#pg-history -->
 
-        {% assign first_role = site.data['work-history'].career_tree.past | first %}
-        <article class="timeline-node">
-          <div class="job-card trunk-card role-1">
-            <div class="card-header">
-              <div class="card-title">{{ first_role.organization }}</div>
-              <div class="card-department">{{ first_role.department }}</div>
-              <div class="card-role">{{ first_role.title }}</div>
-              <div class="card-date">{{ first_role.period }}</div>
-            </div>
 
-            <div class="card-details">
-              <div class="card-block">
-                <p class="block-text">{{ first_role.organization_description }}</p>
-              </div>
+<!-- HIGHER ED DATA -->
+<div id="pg-highed" class="page">
+<div class="inner-page">
 
-              <div class="card-block">
-                <p class="block-text">{{ first_role.my_role }}</p>
-              </div>
+  <a href="#home" class="back-link">Home</a>
 
-              <div class="card-block">
-                <div class="skills-wrap">
-                  {% for skill in first_role.key_skills %}
-                  <span class="skill-pill">{{ skill }}</span>
-                  {% endfor %}
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
+  <div class="page-title-block">
+    <div class="page-domain-label" style="color:var(--ochre)">Higher Ed Data</div>
+    <h1 class="page-title">Higher Ed Data</h1>
+    <p class="page-tagline">Leveraging data to support higher ed's dual purpose of personal development and social mobility, especially in a rapidly changing landscape.</p>
+  </div>
 
-        {% for role in site.data['work-history'].career_tree.past offset:1 %}
-        <article class="timeline-node">
-          <div class="job-card trunk-card role-{{ forloop.index | plus: 1 }}">
-            <div class="card-header">
-              <div class="card-title">{{ role.organization }}</div>
-              <div class="card-department">{{ role.department }}</div>
-              <div class="card-role">{{ role.title }}</div>
-              <div class="card-date">{{ role.period }}</div>
-            </div>
+  <img src="{{ '/assets/images/berkeley_campus.jpg' | relative_url }}" alt="UC Berkeley campus" class="highed-hero-img">
 
-            <div class="card-details">
-              <div class="card-block">
-                <p class="block-text">{{ role.organization_description }}</p>
-              </div>
+  <div class="section-head" style="color:var(--ochre)">Experience</div>
 
-              <div class="card-block">
-                <p class="block-text">{{ role.my_role }}</p>
-              </div>
-
-              <div class="card-block">
-                <div class="skills-wrap">
-                  {% for skill in role.key_skills %}
-                  <span class="skill-pill">{{ skill }}</span>
-                  {% endfor %}
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-        {% endfor %}
-        <section class="branch-node">
-          <div class="branch-label">College jobs to "real" jobs</div>
-        </section>
-        <!-- College jobs (rendered after past roles) -->
-        {% if site.data['work-history'].career_tree.college_jobs %}
-        <section class="college-node">
-          <div class="freelance-grid">
-            {% for job in site.data['work-history'].career_tree.college_jobs %}
-            <article class="job-card freelance-card">
-              <div class="card-header">
-                <div class="card-title">{{ job.organization }}</div>
-                <div class="card-department">{{ job.department }}</div>
-                <div class="card-role">{{ job.title }}</div>
-                <div class="card-date">{{ job.period }}</div>
-              </div>
-              <div class="card-details">
-                {% if job.organization_description %}
-                <div class="card-block">
-                  <p class="block-text">{{ job.organization_description }}</p>
-                </div>
-                {% endif %}
-
-                {% if job.my_role %}
-                <div class="card-block">
-                  <p class="block-text">{{ job.my_role }}</p>
-                </div>
-                {% endif %}
-
-                {% if job.key_skills %}
-                <div class="card-block">
-                  <div class="skills-wrap">
-                    {% for skill in job.key_skills %}
-                    <span class="skill-pill">{{ skill }}</span>
-                    {% endfor %}
-                  </div>
-                </div>
-                {% endif %}
-              </div>
-            </article>
-            {% endfor %}
-          </div>
-        </section>
-        {% endif %}
+  <div class="work-entry">
+    <div class="we-meta">
+      <div class="we-org">Smith College</div>
+      <div class="we-date">Current</div>
+      <div class="we-tag">Freelance</div>
+    </div>
+    <div>
+      <div class="we-role">Research Analyst</div>
+      <p class="we-desc">Office of Institutional Research. Supported preparation of the 2026 ACTS submission — combining data from multiple sources, cleaning and standardizing datasets, and running validation checks in R.</p>
+      <div class="pills">
+        <span class="pill">R</span>
+        <span class="pill">Data integration</span>
+        <span class="pill">Data cleaning</span>
+        <span class="pill">Institutional research</span>
       </div>
-    </section>
+    </div>
   </div>
 
-  <div class="tab-panel panel-projects">
-    <section class="projects-section">
-      {% if site.projects and site.projects.size > 0 %}
-      <div class="projects-grid">
-        {% assign sorted_projects = site.projects | sort: 'title' %}
-        {% for project in sorted_projects %}
-        <article class="project-card">
-          <div class="project-card-title">{{ project.title }}</div>
-          {% if project.status %}
-          <div class="project-card-meta project-card-meta-{{ project.status | slugify }}">{{ project.status }}</div>
-          {% endif %}
-          {% if project.summary %}
-          <p class="project-card-text">{{ project.summary }}</p>
-          {% else %}
-          <p class="project-card-text">{{ project.content | strip_html | truncate: 190 }}</p>
-          {% endif %}
-          <a class="project-card-link" href="{{ project.url | relative_url }}">View project</a>
-        </article>
-        {% endfor %}
+  <div class="work-entry">
+    <div class="we-meta">
+      <div class="we-org">MIT</div>
+      <div class="we-date">Aug 2022 – Nov 2025</div>
+    </div>
+    <div>
+      <div class="we-role">Research Analyst</div>
+      <p class="we-desc">Consortium on Financing Higher Education (COFHE). Led multi-institutional survey projects end-to-end, building ETL pipelines and visualizations in Python/R/SQL/Tableau and translating results into insights for institutional stakeholders.</p>
+      <div class="pills">
+        <span class="pill">Python</span><span class="pill">R</span><span class="pill">SQL</span><span class="pill">Tableau</span><span class="pill">Survey design</span><span class="pill">Project management</span>
       </div>
-      {% else %}
-      <p class="projects-empty">No project cards found yet. Add markdown files under _projects with front matter to populate this tab.</p>
-      {% endif %}
-    </section>
+    </div>
   </div>
 
-  <div class="tab-panel panel-education">
-    <section class="education-section">
-      {% assign education_items = site.data['work-history'].education %}
-      {% if education_items and education_items.size > 0 %}
-      <div class="education-timeline">
-        <div class="education-degrees">
-          <div class="education-section-heading">Degrees</div>
-          <div class="education-grid">
-            {% for item in education_items %}
-              {% if item.type == 'degree' %}
-              <article class="education-node">
-                <div class="education-card education-type-{{ item.type }}">
-                  {% if item.program %}
-                  <div class="education-card-title">{{ item.program }}</div>
-                  {% endif %}
-                  {% if item.institution %}
-                  <div class="education-card-subtitle">{{ item.institution }}</div>
-                  {% endif %}
-                  {% if item.department %}
-                  <div class="education-card-program">{{ item.department }}</div>
-                  {% endif %}
-                  {% if item.period %}
-                  <div class="education-card-date">{{ item.period }}</div>
-                  {% endif %}
-                  {% if item.description %}
-                  <p class="education-card-text">{{ item.description }}</p>
-                  {% endif %}
-                  {% if item.themes %}
-                  <div class="card-block">
-                    <div class="skills-wrap">
-                      {% for t in item.themes %}
-                      <span class="skill-pill">{{ t }}</span>
-                      {% endfor %}
-                    </div>
-                  </div>
-                  {% endif %}
-                </div>
-              </article>
-              {% endif %}
-            {% endfor %}
-          </div>
+  <div class="work-entry">
+    <div class="we-meta">
+      <div class="we-org">RTI International</div>
+      <div class="we-date">Aug 2020 – Aug 2022</div>
+    </div>
+    <div>
+      <div class="we-role">Education Analyst</div>
+      <p class="we-desc">Education &amp; Workforce Development Group. Analyzed large national datasets (~500k+ records), applied statistical and machine learning validation methods, and supported federally funded policy research including NPSAS and HSLS.</p>
+      <div class="pills">
+        <span class="pill">R</span><span class="pill">Stata</span><span class="pill">Statistical analysis</span><span class="pill">Data integration</span><span class="pill">Policy research</span>
+      </div>
+    </div>
+  </div>
 
-        <!-- college jobs removed from education section; rendered in employment area -->
+</div>
+</div><!-- /#pg-highed -->
+
+
+<!-- SMALL BUSINESS OPERATIONS -->
+<div id="pg-biz" class="page">
+<div class="inner-page">
+
+  <a href="#home" class="back-link">Home</a>
+
+  <div class="page-title-block">
+    <div class="page-domain-label" style="color:var(--olive)">Small Business Operations</div>
+    <h1 class="page-title">Small Business Operations</h1>
+    <p class="page-tagline">Learning how to help build a real, hands-on business from the ground up: finances, design, customer service, and whatever comes next.</p>
+  </div>
+
+  <div class="biz-entry">
+    <div class="biz-org"><a href="https://www.heartlandfun.com/" target="_blank">Heartland Fun</a></div>
+    <div class="biz-role">Operations &amp; Design Support</div>
+    <p class="biz-desc">A family venture — my husband and his business partner run a small amusement supplier, and I've been helping build the infrastructure behind it: inventory tracking, cash flow management, and operational systems in Google Sheets. I've also been doing design work in Canva — business cards, signage, marketing materials — with zero formal training and a steep learning curve.</p>
+
+    <div class="design-grid">
+      <div class="design-cell">
+        <img src="{{ '/assets/images/business_card_1.png' | relative_url }}" alt="Business card front">
+        <div class="design-label">Business card — front</div>
+      </div>
+      <div class="design-cell">
+        <img src="{{ '/assets/images/business_card_2.png' | relative_url }}" alt="Business card back">
+        <div class="design-label">Business card — back</div>
+      </div>
+      <div class="design-cell">
+        <img src="{{ '/assets/images/find_us.png' | relative_url }}" alt="IAAPA trade show flyer">
+        <div class="design-label">IAAPA trade show flyer</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div><!-- /#pg-biz -->
+
+
+<!-- BOOK CLUB -->
+<div id="pg-books" class="page">
+<div class="inner-page">
+
+  <a href="#home" class="back-link">Home</a>
+
+  <div class="page-title-block">
+    <div class="page-domain-label" style="color:var(--slate)">Book Club</div>
+    <h1 class="page-title">Book Club</h1>
+    <p class="page-tagline">Bringing together friends (and oftentimes our moms) monthly to talk about books across genres and regions. Anybody is welcome!</p>
+  </div>
+
+  <div class="book-grid">
+
+    <article class="book-card bk1">
+      <div class="book-cover"><img src="{{ '/assets/images/book_correspondent.jpg' | relative_url }}" alt="The Correspondent cover"></div>
+      <div class="book-month">June</div>
+      <div class="book-title">The Correspondent</div>
+      <div class="book-author">Virginia Evans</div>
+      <p class="book-desc">An epistolary novel told entirely through letters. A sharp-tongued woman in her seventies slowly opens up to the world. About grief, connection, and what we leave behind — and how a life can quietly expand when you thought it was done.</p>
+      <div class="book-attr">Description by Claude</div>
+    </article>
+
+    <article class="book-card bk2">
+      <div class="book-cover"><img src="{{ '/assets/images/book_theo_of_golden.jpg' | relative_url }}" alt="Theo of Golden cover"></div>
+      <div class="book-month">July</div>
+      <div class="book-title">Theo of Golden</div>
+      <div class="book-author">Allen Levi</div>
+      <p class="book-desc">A quiet, allegorical novel about a stranger who arrives in a small Southern town and returns pencil portraits to the people they depict — asking only for their story in exchange. Gentle and strange, in the best way.</p>
+      <div class="book-attr">Description by Claude</div>
+    </article>
+
+    <article class="book-card bk3">
+      <div class="book-cover"><img src="{{ '/assets/images/book_the_borrowed.jpg' | relative_url }}" alt="The Borrowed cover"></div>
+      <div class="book-month">August</div>
+      <div class="book-title">The Borrowed</div>
+      <div class="book-author">Chan Ho-Kei</div>
+      <p class="book-desc">Six crime novellas, told in reverse chronological order, tracing a legendary Hong Kong detective across fifty years — from the 1967 Leftist riots to the 2013 present. A mosaic of a city as much as a detective story.</p>
+      <div class="book-attr">Description by Claude</div>
+    </article>
+
+    <article class="book-card bk4">
+      <div class="book-cover"><img src="{{ '/assets/images/book_mother_mary.jpg' | relative_url }}" alt="Mother Mary Comes to Me cover"></div>
+      <div class="book-month">September</div>
+      <div class="book-title">Mother Mary Comes to Me</div>
+      <div class="book-author">Arundhati Roy</div>
+      <p class="book-desc">Roy's memoir about her mother, Mary Roy — educator, activist, shelter and storm. A reckoning with a complicated woman, and with the question of how a writer is made.</p>
+      <div class="book-attr">Description by Claude</div>
+    </article>
+
+  </div>
+
+</div>
+</div><!-- /#pg-books -->
+
+
+<!-- RESUME -->
+<div id="pg-resume" class="page">
+<div class="inner-page">
+
+  <a href="#home" class="back-link">Home</a>
+
+  <div class="page-title-block">
+    <div class="page-domain-label">Conventional Version</div>
+    <h1 class="page-title">Srishti Chandana</h1>
+  </div>
+
+  <div class="resume-section">
+    <div class="resume-section-title">Employment</div>
+
+    <div class="resume-entry">
+      <div class="re-meta">
+        <div class="re-org">Smith College</div>
+        <div class="re-date">Current</div>
+      </div>
+      <div class="re-body">
+        <div class="re-role">Research Analyst (Freelance)</div>
+        <p class="re-desc">Prepared the 2026 ACTS submission — data integration, cleaning, and validation in R.</p>
+        <div class="resume-pills"><span class="resume-pill">R</span><span class="resume-pill">Data integration</span></div>
+      </div>
+    </div>
+
+    <div class="resume-entry">
+      <div class="re-meta">
+        <div class="re-org">MIT (COFHE)</div>
+        <div class="re-date">Aug 2022 – Nov 2025</div>
+      </div>
+      <div class="re-body">
+        <div class="re-role">Research Analyst</div>
+        <p class="re-desc">Led multi-institutional survey projects end-to-end; ETL pipelines and visualizations in Python/R/SQL/Tableau for ~30–40 member institutions.</p>
+        <div class="resume-pills"><span class="resume-pill">Python</span><span class="resume-pill">R</span><span class="resume-pill">SQL</span><span class="resume-pill">Tableau</span></div>
+      </div>
+    </div>
+
+    <div class="resume-entry">
+      <div class="re-meta">
+        <div class="re-org">RTI International</div>
+        <div class="re-date">Aug 2020 – Aug 2022</div>
+      </div>
+      <div class="re-body">
+        <div class="re-role">Education Analyst</div>
+        <p class="re-desc">Large national datasets (~500k+ records), statistical and ML validation, federally funded policy research (NPSAS, HSLS).</p>
+        <div class="resume-pills"><span class="resume-pill">R</span><span class="resume-pill">Stata</span><span class="resume-pill">Statistical analysis</span></div>
+      </div>
+    </div>
+
+    <div class="resume-entry">
+      <div class="re-meta">
+        <div class="re-org">West Contra Costa Public Education Fund</div>
+        <div class="re-date">Aug 2019 – Aug 2020</div>
+      </div>
+      <div class="re-body">
+        <div class="re-role">Program Associate · AmeriCorps VISTA</div>
+        <p class="re-desc">Managed scholarship and grant programs (~$40K+), grant writing, fundraising, outreach and program coordination.</p>
+      </div>
+    </div>
+
+    <div class="resume-entry">
+      <div class="re-meta">
+        <div class="re-org">1947 Partition Archive</div>
+        <div class="re-date">Jun – Aug 2018</div>
+      </div>
+      <div class="re-body">
+        <div class="re-role">Digital Archiving Intern</div>
+        <p class="re-desc">Digital archiving, oral history preservation, AWS content management.</p>
+      </div>
+    </div>
+
+    <div class="resume-entry">
+      <div class="re-meta">
+        <div class="re-org">World Resources Institute</div>
+        <div class="re-date">May – Jul 2017</div>
+      </div>
+      <div class="re-body">
+        <div class="re-role">Policy Research Intern · Bengaluru</div>
+        <p class="re-desc">Research for Integrated Urban Water Management proposal; policy reports and stakeholder materials.</p>
+      </div>
+    </div>
+
+    <div class="resume-entry">
+      <div class="re-meta">
+        <div class="re-org">Lawrence Hall of Science, UC Berkeley</div>
+        <div class="re-date">Jan – May 2017</div>
+      </div>
+      <div class="re-body">
+        <div class="re-role">Student Assistant, Learning Design Group</div>
+        <p class="re-desc">Research and admin support for STEM curriculum projects.</p>
+      </div>
+    </div>
+
+    <div class="resume-entry">
+      <div class="re-meta">
+        <div class="re-org">Women's Faculty Club, UC Berkeley</div>
+        <div class="re-date">Aug 2017 – Aug 2020</div>
+      </div>
+      <div class="re-body">
+        <div class="re-role">Front Desk / Waitress / Night Auditor</div>
+        <p class="re-desc">Guest services, dining, night audit, financial reconciliation.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="resume-section">
+    <div class="resume-section-title">Education</div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-prog">MA in Global History</div>
+        <div class="edu-inst">University of Birmingham</div>
+        <div class="edu-date">2024 – Current</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-prog">BA in Political Economy</div>
+        <div class="edu-inst">University of California, Berkeley</div>
+        <div class="edu-date">2016 – 2019</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-prog">Data Analysis for Social Scientists</div>
+        <div class="edu-inst">MITx Online · Summer 2024</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-prog">Introduction to Latin American Politics</div>
+        <div class="edu-inst">Tufts University · Fall 2023</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-prog">Designing and Running Randomized Evaluations</div>
+        <div class="edu-inst">MITx Online · Summer 2020</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div><!-- /#pg-resume -->
+
+
+<!-- ════════════════════════════════════════════
+     HOME (follows inner pages so CSS ~ sibling selector hides it when a page is targeted)
+════════════════════════════════════════════ -->
+<div id="home">
+
+  <div class="home-intro">
+    <h1 class="home-name">Srishti<br><em>Chandana</em></h1>
+    <p class="home-blurb">A growing collection of things I work on, think about, and care about.</p>
+  </div>
+
+  <div class="domain-grid-wrap">
+    <div class="domain-grid">
+
+      <a href="#pg-history" class="domain-card card-hero">
+        <div class="card-visual">
+          <img src="{{ '/assets/images/inscription_project_screenshot.png' | relative_url }}" alt="Epigraphia Carnatica map">
         </div>
-
-        <div class="education-courses">
-          <div class="education-section-heading">Courses &amp; Certificates</div>
-          <div class="education-grid courses-grid">
-            {% for item in education_items %}
-              {% if item.type != 'degree' %}
-              <article class="education-node">
-                <div class="education-card education-type-{{ item.type }}">
-                  {% if item.program %}
-                  <div class="education-card-title">{{ item.program }}</div>
-                  {% endif %}
-                  {% if item.institution %}
-                  <div class="education-card-subtitle">{{ item.institution }}</div>
-                  {% endif %}
-                  {% if item.period %}
-                  <div class="education-card-date">{{ item.period }}</div>
-                  {% endif %}
-                  {% if item.description %}
-                  <p class="education-card-text">{{ item.description }}</p>
-                  {% endif %}
-                  {% if item.themes %}
-                  <div class="card-block">
-                    <div class="skills-wrap">
-                      {% for t in item.themes %}
-                      <span class="skill-pill">{{ t }}</span>
-                      {% endfor %}
-                    </div>
-                  </div>
-                  {% endif %}
-                </div>
-              </article>
-              {% endif %}
-            {% endfor %}
-          </div>
+        <div class="card-body">
+          <div class="card-domain-label">Domain</div>
+          <div class="card-title">South Asian History</div>
+          <div class="card-tagline">Trying to make medieval South India, specifically the Deccan, feel like a real, three-dimensional world: full of nuance, contradictions, and dynamism.</div>
         </div>
-      </div>
-      {% else %}
-      <p class="education-empty">Add entries under education in work-history.yml to populate this timeline.</p>
-      {% endif %}
-    </section>
-  </div>
-</section>
+      </a>
 
-{{ content }}
+      <a href="#pg-highed" class="domain-card card-sm-a">
+        <div class="card-visual">
+          <img src="{{ '/assets/images/berkeley_campus.jpg' | relative_url }}" alt="UC Berkeley campus">
+        </div>
+        <div class="card-body">
+          <div class="card-domain-label">Domain</div>
+          <div class="card-title">Higher Ed Data</div>
+          <div class="card-tagline">Leveraging data to support higher ed's dual purpose of personal development and social mobility, especially in a rapidly changing landscape.</div>
+        </div>
+      </a>
+
+      <a href="#pg-biz" class="domain-card card-sm-b">
+        <div class="card-visual">
+          <img src="{{ '/assets/images/find_us.png' | relative_url }}" alt="Heartland Fun IAAPA flyer">
+        </div>
+        <div class="card-body">
+          <div class="card-domain-label">Domain</div>
+          <div class="card-title">Small Business Operations</div>
+          <div class="card-tagline">Learning how to help build a real, hands-on business from the ground up: finances, design, customer service, and whatever comes next.</div>
+        </div>
+      </a>
+
+      <a href="#pg-books" class="domain-card card-wide">
+        <div class="card-visual">
+          <img src="{{ '/assets/images/book_club_books_summer.jpeg' | relative_url }}" alt="Book club books">
+        </div>
+        <div class="card-body">
+          <div class="card-domain-label">Domain</div>
+          <div class="card-title">Book Club</div>
+          <div class="card-tagline">Bringing together friends (and oftentimes our moms) monthly to talk about books across genres and regions. Anybody is welcome!</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="home-footnote">
+    For those who prefer the flat version, <a href="#pg-resume">here's my resume.</a>
+  </div>
+
+  <div class="home-about">
+    <h2 class="home-about-heading">About Me</h2>
+    <p>Based in Kansas for now, though I'm working toward a life that splits more evenly between here, India (where I'm from), and the rest of the world because I love to travel. I'm always up for working on something I've never done before, learning something unexpected, and talking to people about the things they really care about - the more varied the better. Feel free to reach out at <a href="mailto:srishtic@berkeley.edu">srishtic@berkeley.edu</a></p>
+  </div>
+
+</div><!-- /#home -->
+
+<footer class="site-footer">
+  <span>Srishti Chandana</span>
+  <ul class="footer-links">
+    <li><a href="#home" style="color:var(--ink-lt)">Home</a></li>
+    <li><a href="#pg-resume" style="color:var(--ink-lt)">Resume</a></li>
+  </ul>
+</footer>
+
+</body>
+</html>

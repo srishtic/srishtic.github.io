@@ -1,667 +1,575 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+/* ─── Reset ──────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 
-/* ── Palette ─────────────────────────────────────────────── */
+/* ─── Tokens ─────────────────────────────────── */
 :root {
-  --sage:       #6F7D6A;
-  --light-sage: #D9DFD0;
-  --cream:      #EFEDE6;
-  --peach:      #C9BCAB;
-  --tan:        #B07D52;
-  --text:       #1E1F1C;
-  --muted:      #5F665E;
-}
+  --cream:      #F8F6F2;
+  --cream-dark: #EDEBE5;
+  --ink:        #14110E;
+  --ink-mid:    #3C3830;
+  --ink-lt:     #7A7570;
+  --rule:       #D8D4CC;
 
-/* ── Reset / base ────────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; }
+  --terra:      #264A6A;
+  --ochre:      #28502C;
+  --olive:      #7A2040;
+  --slate:      #4A2858;
+
+  --terra-bg:   #B0C8E0;
+  --ochre-bg:   #9EC8A0;
+  --olive-bg:   #DFACE0;
+  --slate-bg:   #C4A0D8;
+}
 
 body {
-  background-color: var(--cream);
-  color: var(--text);
-  font-family: 'DM Sans', 'Helvetica Neue', sans-serif;
-  font-weight: 300;
-  line-height: 1.6;
-  margin: 0;
-  padding: 0;
-}
-
-a { color: var(--tan); }
-a:hover { color: var(--text); }
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Lora', serif;
-  font-weight: 600;
-}
-
-/* ── Home Tabs ───────────────────────────────────────────── */
-.tabbed-home {
-  max-width: 920px;
-  margin: 0 auto;
-}
-
-.tab-input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.tab-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: fit-content;
-  margin-left: auto;
-  margin-right: auto;
-  gap: 0.35rem;
-  padding: 0.3rem;
-  border: 1px solid var(--sage);
-  border-radius: 999px;
-  background-color: rgba(217, 223, 208, 0.55);
-  margin-top: 0.35rem;
-  margin-bottom: 1.35rem;
-}
-
-.tab-control {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  font-weight: 600;
-  min-width: 122px;
-  text-align: center;
-  padding: 0.48rem 0.9rem;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-#tab-employment:checked ~ .tab-controls label[for="tab-employment"],
-#tab-projects:checked ~ .tab-controls label[for="tab-projects"],
-#tab-education:checked ~ .tab-controls label[for="tab-education"] {
-  background-color: var(--cream);
-  color: var(--text);
-}
-
-.tabbed-home > .tab-panel {
-  display: none !important;
-}
-
-#tab-employment:checked ~ .panel-employment,
-#tab-projects:checked ~ .panel-projects,
-#tab-education:checked ~ .panel-education {
-  display: block !important;
-}
-
-#tab-employment:checked ~ .panel-projects,
-#tab-employment:checked ~ .panel-education,
-#tab-projects:checked ~ .panel-employment,
-#tab-projects:checked ~ .panel-education,
-#tab-education:checked ~ .panel-employment,
-#tab-education:checked ~ .panel-projects {
-  display: none !important;
-}
-
-/* ── Career Tree Section ─────────────────────────────────── */
-.career-tree-section {
-  margin: 0.5rem 0 2rem;
-  position: relative;
-}
-
-.vertical-tree {
-  position: relative;
-  max-width: 920px;
-  margin: 0 auto;
-  padding-left: 2.2rem;
-}
-
-.vertical-tree::before {
-  content: '';
-  position: absolute;
-  top: 0.2rem;
-  bottom: 0.2rem;
-  left: 0.8rem;
-  width: 2px;
-  background: linear-gradient(var(--sage), var(--tan));
-  opacity: 0.7;
-}
-
-.timeline-node {
-  position: relative;
-  margin-bottom: 1.4rem;
-}
-
-.timeline-node::before {
-  content: '';
-  position: absolute;
-  left: -1.72rem;
-  top: 1.15rem;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
   background: var(--cream);
-  border: 2px solid var(--tan);
+  color: var(--ink);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.68;
 }
 
-/* Job Cards */
-.job-card {
-  background-color: var(--light-sage);
-  border: 1.5px solid #7F8A72;
-  border-radius: 12px;
-  padding: 1.25rem;
-  cursor: default;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: none;
-  position: relative;
+a { color: inherit; text-decoration: none; }
+
+/* ─── Page routing (pure CSS) ────────────────── */
+/* Inner page divs appear BEFORE #home in the DOM so the ~ sibling selector works */
+.page { display: none; }
+.page:target { display: block; }
+#home { display: block; }
+.page:target ~ #home { display: none; }
+
+#pg-history:target ~ #home,
+#pg-highed:target  ~ #home,
+#pg-biz:target     ~ #home,
+#pg-books:target   ~ #home,
+#pg-resume:target  ~ #home { display: none; }
+
+/* ════════════════════════════════════════════════
+   HOME PAGE
+════════════════════════════════════════════════ */
+.home-intro {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3.5rem 2.5rem 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.home-name {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 0.7rem;
+}
+
+.home-name em {
+  font-style: italic;
+  color: var(--terra);
+}
+
+.home-blurb {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--ink-mid);
+  max-width: 520px;
+}
+
+/* ── Domain grid ─────────────────────────────── */
+.domain-grid-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2.5rem 2.5rem 1.5rem;
+}
+
+.domain-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 0.9rem;
+}
+
+.domain-card {
+  border-radius: 8px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
 }
 
-.job-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background-color: var(--tan);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
+.domain-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(0,0,0,0.25);
 }
 
-.job-card:hover {
-  border-color: var(--tan);
-  box-shadow: 0 6px 18px rgba(176, 125, 82, 0.14);
-  transform: translateY(-2px);
+.card-hero  { grid-column: 1; grid-row: 1 / 3; background: var(--terra); border: none; }
+.card-sm-a  { grid-column: 2; grid-row: 1;     background: var(--ochre); border: none; }
+.card-sm-b  { grid-column: 3; grid-row: 1;     background: var(--olive); border: none; }
+.card-wide  { grid-column: 2 / 4; grid-row: 2; background: var(--slate); border: none; }
+
+.card-visual { width: 100%; overflow: hidden; position: relative; }
+.card-hero  .card-visual { height: 240px; }
+.card-sm-a  .card-visual,
+.card-sm-b  .card-visual { height: 130px; }
+.card-wide  .card-visual { height: 130px; }
+
+.card-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.card-body {
+  padding: 1.1rem 1.2rem 1.3rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
-.job-card:hover::before {
-  transform: scaleX(1);
-}
-
-.card-header {
-  margin-bottom: 0.55rem;
-  border-bottom: 1px solid rgba(95, 102, 94, 0.28);
-  padding-bottom: 0.45rem;
+.card-domain-label {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  margin-bottom: 0.1rem;
+  color: rgba(255,255,255,0.6);
 }
 
 .card-title {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text);
-  margin: 0 0 0.25rem 0;
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #fff;
 }
 
-.card-department {
-  font-size: 0.78rem;
-  color: var(--tan);
-  font-weight: 500;
-  margin: 0 0 0.3rem;
-}
+.card-sm-a .card-title,
+.card-sm-b .card-title { font-size: 1.05rem; }
+.card-wide .card-title  { font-size: 1.1rem; }
 
-.card-role {
-  font-size: 0.84rem;
-  color: var(--muted);
-  font-weight: 500;
-  margin: 0 0 0.45rem;
-}
-
-.card-date {
-  font-size: 0.74rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 0;
-}
-
-.card-block {
-  margin-top: 0.45rem;
-}
-
-.card-details .card-block:first-child {
-  margin-top: 0.15rem;
-}
-
-.block-text {
-  margin: 0;
-  font-size: 0.9rem;
+.card-tagline {
+  font-size: 0.79rem;
   line-height: 1.55;
-  color: var(--text);
+  color: rgba(255,255,255,0.75);
+  margin-top: 0.2rem;
+  flex: 1;
 }
 
-.card-details {
-  opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  transition: opacity 0.25s ease, max-height 0.35s ease;
+/* ── Footnote ────────────────────────────────── */
+.home-footnote {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.5rem 2.5rem 1rem;
+  font-size: 0.92rem;
+  color: var(--ink-lt);
+  font-style: italic;
+  border-top: 1px solid var(--rule);
 }
 
-.job-card:hover .card-details,
-.job-card:focus-within .card-details {
-  opacity: 1;
-  max-height: 460px;
+.home-footnote a {
+  color: var(--ink-mid);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.skills-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+.home-footnote a:hover { color: var(--ink); }
+
+/* ── About ───────────────────────────────────── */
+.home-about {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1rem 2.5rem 2rem;
+  font-size: 0.9rem;
+  color: var(--ink-mid);
+  line-height: 1.7;
 }
 
-.skill-pill {
-  display: inline-block;
-  border: 1px solid var(--sage);
-  border-radius: 999px;
-  padding: 0.22rem 0.55rem;
-  font-size: 0.78rem;
-  color: var(--text);
-  background-color: var(--cream);
-}
-
-/* Give each card instance its own outline color */
-.freelance-grid .job-card:nth-child(1) { border-color: #6D8A6F; }
-.freelance-grid .job-card:nth-child(2) { border-color: #9B724E; }
-.freelance-grid .job-card:nth-child(3) { border-color: #7A8361; }
-.freelance-grid .job-card:nth-child(4) { border-color: #8A6C62; }
-
-.vertical-tree > .timeline-node:nth-of-type(1) .job-card { border-color: #7A8B6E; }
-.vertical-tree > .timeline-node:nth-of-type(2) .job-card { border-color: #9A6B56; }
-.vertical-tree > .timeline-node:nth-of-type(3) .job-card { border-color: #6A7E74; }
-.vertical-tree > .timeline-node:nth-of-type(4) .job-card { border-color: #8B7D5C; }
-.vertical-tree > .timeline-node:nth-of-type(5) .job-card { border-color: #5F7469; }
-
-.branch-node {
-  position: relative;
-  margin-top: 1.8rem;
-  margin-bottom: 1.9rem;
-  padding-top: 0.4rem;
-}
-
-.branch-node::before {
-  content: '';
-  position: absolute;
-  left: -1.36rem;
-  top: 0.7rem;
-  width: 1.35rem;
-  height: 2px;
-  background-color: var(--tan);
-}
-
-.branch-label {
-  margin: 0 0 1rem;
-  font-size: 0.74rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
+.home-about-heading {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
   font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 0.6rem;
 }
 
-.freelance-grid {
+.home-about a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ════════════════════════════════════════════════
+   INNER PAGES — shared
+════════════════════════════════════════════════ */
+.inner-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3rem 2.5rem 5rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-lt);
+  margin-bottom: 2.5rem;
+  transition: color 0.15s;
+}
+
+.back-link:hover { color: var(--ink); }
+.back-link::before { content: '←'; }
+
+.page-title-block {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.page-domain-label {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+
+.page-title {
+  font-family: 'Fraunces', serif;
+  font-size: 2.4rem;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.page-tagline {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.0rem;
+  color: var(--ink-mid);
+}
+
+.section-head {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1.5px solid currentColor;
+  opacity: 0.75;
+}
+
+/* ════════════════════════════════════════════════
+   SOUTH ASIAN HISTORY PAGE
+════════════════════════════════════════════════ */
+#pg-history .page-domain-label { color: var(--terra); }
+#pg-history .section-head { color: var(--terra); }
+
+.history-feature {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  background: var(--terra-bg);
+  border: 1.5px solid #8AAAC8;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
 }
 
-.college-node .job-card:nth-child(1) { border-color: #8F6849; }
-.college-node .job-card:nth-child(2) { border-color: #5B7566; }
-.college-node .job-card:nth-child(3) { border-color: #7C8356; }
-.college-node .job-card:nth-child(4) { border-color: #8D7760; }
+.history-feature-img { min-height: 260px; overflow: hidden; }
+.history-feature-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* ── Projects List ───────────────────────────────────────── */
-.projects-section {
-  margin: 0.5rem 0 2rem;
-}
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  align-items: stretch;
-}
-
-.project-card {
-  background-color: var(--light-sage);
-  border: 1.5px solid #7F8A72;
-  border-radius: 12px;
-  padding: 1rem 1.1rem;
-  transition: border-color 0.25s ease, transform 0.25s ease;
+.history-feature-body {
+  padding: 2rem 2rem 2rem 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
 }
 
-.project-card:hover {
-  border-color: var(--tan);
-  transform: translateY(-2px);
-}
-
-.project-card-title {
-  font-size: 0.98rem;
-  color: var(--text);
-  font-weight: 600;
-  line-height: 1.35;
-  min-height: 2.65rem;
-  margin-bottom: 0.35rem;
-}
-
-.project-card-meta {
-  display: inline-block;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+.history-feature-eyebrow {
+  font-size: 0.62rem;
   text-transform: uppercase;
-  color: var(--muted);
-  border: 1px solid #7A7F59;
-  border-radius: 999px;
-  padding: 0.12rem 0.5rem;
-  margin-bottom: 0.6rem;
-}
-
-.project-card-meta-in-progress {
-  border-color: #8E6A4C;
-  background-color: rgba(176, 125, 82, 0.14);
-  color: #6B4A2F;
-}
-
-.project-card-text {
-  margin: 0 0 0.75rem;
-  font-size: 0.86rem;
-  line-height: 1.5;
-  color: var(--text);
-}
-
-.project-card-link {
-  font-size: 0.82rem;
-  color: var(--tan);
+  letter-spacing: 0.14em;
+  color: var(--terra);
+  margin-bottom: 0.5rem;
   font-weight: 500;
-  text-decoration: none;
 }
 
-.project-card-link:hover {
-  color: var(--text);
+.history-feature-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.85rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
 }
 
-/* Force card rendering inside projects tab even if theme styles override article/p elements */
-.panel-projects .projects-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 1rem !important;
-  align-items: stretch !important;
+.history-feature-title a { color: var(--ink); }
+.history-feature-title a:hover { color: var(--terra); }
+
+.history-feature-desc {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--ink-mid);
+  margin-bottom: 1rem;
 }
 
-.panel-projects .project-card {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  margin: 0 !important;
-  background-color: var(--light-sage) !important;
-  border: 1.5px solid #7F8A72 !important;
-  border-radius: 12px !important;
-  padding: 1rem 1.1rem !important;
+.cta { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: var(--terra); font-weight: 400; }
+.cta::after { content: '→'; }
+.cta:hover { color: var(--ink); }
+
+.academic-entry { padding: 1.2rem 0; border-top: 1px solid var(--rule); }
+.acad-prog { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 400; color: var(--ink); margin-bottom: 0.15rem; }
+.acad-inst { font-size: 0.82rem; color: var(--terra); margin-bottom: 0.1rem; }
+.acad-date { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--ink-lt); margin-bottom: 0.4rem; }
+.acad-desc { font-size: 0.855rem; color: var(--ink-mid); line-height: 1.6; }
+
+.theme-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+.theme-pill {
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  border: 1px solid #8AAAC8;
+  border-radius: 2px;
+  padding: 0.12rem 0.45rem;
+  color: var(--terra);
+  background: var(--terra-bg);
 }
 
-.panel-projects .project-card-title,
-.panel-projects .project-card-meta,
-.panel-projects .project-card-text,
-.panel-projects .project-card-link {
+/* ════════════════════════════════════════════════
+   HIGHER ED DATA PAGE
+════════════════════════════════════════════════ */
+#pg-highed .page-domain-label { color: var(--ochre); }
+#pg-highed .section-head { color: var(--ochre); }
+
+.highed-hero-img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  border: 1px solid var(--rule);
   display: block;
 }
 
-.panel-projects .project-card-text {
-  margin: 0.15rem 0 0.75rem !important;
-}
-
-.projects-grid .project-card:nth-child(1) { border-color: #6D8A6F; }
-.projects-grid .project-card:nth-child(2) { border-color: #9B724E; }
-.projects-grid .project-card:nth-child(3) { border-color: #7A8361; }
-.projects-grid .project-card:nth-child(4) { border-color: #8A6C62; }
-.projects-grid .project-card:nth-child(5) { border-color: #5F7469; }
-.projects-grid .project-card:nth-child(6) { border-color: #8B7D5C; }
-
-.panel-projects .project-card:nth-child(1) { border-color: #6D8A6F !important; }
-.panel-projects .project-card:nth-child(2) { border-color: #9B724E !important; }
-.panel-projects .project-card:nth-child(3) { border-color: #7A8361 !important; }
-.panel-projects .project-card:nth-child(4) { border-color: #8A6C62 !important; }
-.panel-projects .project-card:nth-child(5) { border-color: #5F7469 !important; }
-.panel-projects .project-card:nth-child(6) { border-color: #8B7D5C !important; }
-
-.projects-empty {
-  margin: 0;
-  font-size: 0.88rem;
-  color: var(--muted);
-  border: 1px dashed var(--sage);
-  border-radius: 10px;
-  background-color: rgba(217, 223, 208, 0.35);
-  padding: 0.9rem 1rem;
-}
-
-/* ── Education Timeline ──────────────────────────────────── */
-.education-section {
-  margin: 0.5rem 0 2rem;
-}
-
-.education-timeline {
-  position: relative;
-  padding-left: 0;
-}
-
-.education-timeline::before {
-  content: none;
-}
-
-.education-node {
-  position: relative;
-  margin-bottom: 1rem;
-}
-
-.education-node::before {
-  content: none;
-}
-
-.education-card {
-  background-color: var(--light-sage);
-  border: 1.5px solid #7F8A72;
-  border-radius: 12px;
-  padding: 1rem 1.1rem;
-  min-height: 120px;
-  transition: border-color 0.25s ease, transform 0.25s ease;
-}
-
-.education-type-degree {
-  border-width: 1.5px;
-  background-color: var(--light-sage);
-  box-shadow: none;
-}
-
-.education-type-course {
-  border-color: #7F8A72;
-  width: 100%;
-  margin-left: 0;
-  margin-right: 0;
-  background-color: var(--light-sage);
-}
-
-.education-type-school {
-  border-color: #7F8A72;
-}
-
-.education-type-course .education-card-title {
-  font-size: 0.92rem;
-}
-
-.education-type-course .education-card-program {
-  margin-bottom: 0.35rem;
-}
-
-.education-type-course .education-card-date {
-  margin-bottom: 0.5rem;
-}
-
-.education-degrees,
-.education-courses {
-  margin-bottom: 1rem;
-}
-
-.education-section-heading {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--muted);
-  margin-bottom: 0.6rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.education-grid {
+.work-entry {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.9rem;
+  grid-template-columns: 160px 1fr;
+  gap: 0 2rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--rule);
 }
 
-.courses-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.we-org { font-family: 'Fraunces', serif; font-size: 0.95rem; font-weight: 400; color: var(--ink); margin-bottom: 0.2rem; }
+.we-date { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-lt); margin-bottom: 0.15rem; }
+.we-tag { font-size: 0.67rem; color: var(--ochre); }
+.we-role { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 400; color: var(--ink); margin-bottom: 0.4rem; line-height: 1.25; }
+.we-desc { font-size: 0.86rem; color: var(--ink-mid); line-height: 1.65; margin-bottom: 0.65rem; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.pill {
+  font-size: 0.67rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 0.1rem 0.42rem;
+  color: var(--ink-lt);
+  background: rgba(255,255,255,0.5);
 }
 
-.education-degrees .education-node:nth-child(1) .education-card { border-color: #6D8A6F; }
-.education-degrees .education-node:nth-child(2) .education-card { border-color: #9B724E; }
-.education-degrees .education-node:nth-child(3) .education-card { border-color: #7A8361; }
+/* ════════════════════════════════════════════════
+   SMALL BUSINESS PAGE
+════════════════════════════════════════════════ */
+#pg-biz .page-domain-label { color: var(--olive); }
+#pg-biz .section-head { color: var(--olive); }
 
-.courses-grid .education-node:nth-child(1) .education-card { border-color: #8A6C62; }
-.courses-grid .education-node:nth-child(2) .education-card { border-color: #5F7469; }
-.courses-grid .education-node:nth-child(3) .education-card { border-color: #8B7D5C; }
-.courses-grid .education-node:nth-child(4) .education-card { border-color: #6A7E74; }
-.courses-grid .education-node:nth-child(5) .education-card { border-color: #9A6B56; }
-.courses-grid .education-node:nth-child(6) .education-card { border-color: #7A8B6E; }
-
-/* Hide repeated site name in footer while keeping footer spacing */
-.site-footer .footer-col-1,
-.site-footer .site-title,
-.site-footer .footer-heading,
-.site-footer h2 {
-  display: none;
+.biz-entry {
+  background: var(--olive-bg);
+  border: 1.5px solid #C890A8;
+  border-radius: 8px;
+  padding: 1.6rem;
+  margin-bottom: 2rem;
 }
 
-.education-card:hover {
-  border-color: var(--tan);
-  transform: translateY(-2px);
+.biz-org { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 400; color: var(--ink); margin-bottom: 0.2rem; }
+.biz-org a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #C890A8; }
+.biz-org a:hover { color: var(--olive); }
+.biz-role { font-size: 0.78rem; color: var(--olive); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 400; }
+.biz-desc { font-size: 0.875rem; color: var(--ink-mid); line-height: 1.65; margin-bottom: 1.2rem; }
+
+.design-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 0.7rem;
 }
 
-.education-card-title {
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 0.25rem;
+.design-cell:nth-child(1) { grid-column: 1; grid-row: 1; }
+.design-cell:nth-child(2) { grid-column: 1; grid-row: 2; }
+.design-cell:nth-child(3) { grid-column: 2; grid-row: 1 / 3; }
+
+.design-cell {
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid #C890A8;
+  display: flex;
+  flex-direction: column;
 }
 
-.education-card-subtitle {
-  font-size: 0.8rem;
-  color: var(--tan);
-  margin-bottom: 0.25rem;
-}
-
-.education-card-program {
-  font-size: 0.84rem;
-  color: var(--muted);
-  margin-bottom: 0.35rem;
-}
-
-.education-card-date {
-  font-size: 0.73rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  margin-bottom: 0.5rem;
-}
-
-.education-card-text {
-  margin: 0;
-  font-size: 0.86rem;
-  line-height: 1.5;
-  color: var(--text);
-}
-
-.education-type-degree,
-.education-type-school {
+.design-cell:nth-child(1) img,
+.design-cell:nth-child(2) img {
   width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
-.education-empty {
-  margin: 0;
-  font-size: 0.88rem;
-  color: var(--muted);
-  border: 1px dashed var(--sage);
-  border-radius: 10px;
-  background-color: rgba(217, 223, 208, 0.35);
-  padding: 0.9rem 1rem;
+.design-cell:nth-child(3) { display: flex; flex-direction: column; }
+.design-cell:nth-child(3) img {
+  width: 100%;
+  flex: 1;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  min-height: 0;
 }
 
-@media (hover: none) {
-  .card-details {
-    opacity: 1;
-    max-height: 500px;
-  }
+.design-label {
+  font-size: 0.67rem;
+  color: var(--ink-lt);
+  text-align: center;
+  padding: 0.35rem;
+  background: rgba(255,255,255,0.4);
+  flex-shrink: 0;
 }
 
-/* ── Responsive ──────────────────────────────────────────── */
-@media (max-width: 1024px) {
-  .vertical-tree {
-    max-width: 100%;
-  }
+/* ════════════════════════════════════════════════
+   BOOK CLUB PAGE
+════════════════════════════════════════════════ */
+#pg-books .page-domain-label { color: var(--slate); }
+#pg-books .section-head { color: var(--slate); }
 
-  .freelance-grid {
-    grid-template-columns: 1fr;
-  }
+.book-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.book-card { display: flex; flex-direction: column; }
 
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .panel-projects .projects-grid {
-    grid-template-columns: 1fr !important;
-  }
+.book-cover {
+  aspect-ratio: 2/3;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+  border: 1px solid var(--rule);
 }
 
-@media (max-width: 600px) {
-  .tab-controls {
-    width: 100%;
-    justify-content: space-between;
-    gap: 0.2rem;
-  }
+.book-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  .tab-control {
-    min-width: 0;
-    flex: 1 1 0;
-    font-size: 0.68rem;
-    padding: 0.45rem 0.25rem;
-  }
+.book-month { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.13em; color: var(--slate); margin-bottom: 0.2rem; font-weight: 400; }
+.book-title { font-family: 'Fraunces', serif; font-size: 0.98rem; font-weight: 400; line-height: 1.25; color: var(--ink); margin-bottom: 0.12rem; }
+.book-author { font-size: 0.73rem; color: var(--ink-lt); margin-bottom: 0.45rem; }
+.book-desc { font-size: 0.775rem; line-height: 1.6; color: var(--ink-mid); flex: 1; }
+.book-attr { font-size: 0.62rem; color: var(--rule); font-style: italic; margin-top: 0.45rem; }
 
-  .vertical-tree {
-    padding-left: 1.6rem;
-  }
+/* ════════════════════════════════════════════════
+   RESUME PAGE
+════════════════════════════════════════════════ */
+#pg-resume .page-domain-label { color: var(--ink-lt); }
 
-  .vertical-tree::before {
-    left: 0.5rem;
-  }
+.resume-section { margin-bottom: 2.5rem; }
 
-  .timeline-node::before {
-    left: -1.34rem;
-  }
+.resume-section-title {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  color: var(--ink-lt);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.45rem;
+  margin-bottom: 1.2rem;
+}
 
-  .job-card {
-    padding: 1rem;
-  }
+.resume-entry {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 0 1.8rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+}
 
-  .card-title {
-    font-size: 0.9rem;
-  }
+.resume-entry:first-of-type { border-top: none; }
 
-  .block-text {
-    font-size: 0.86rem;
-  }
+.re-org { font-size: 0.88rem; font-weight: 400; color: var(--ink); margin-bottom: 0.15rem; }
+.re-date { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--ink-lt); }
+.re-role { font-size: 0.92rem; font-weight: 400; color: var(--ink); margin-bottom: 0.3rem; }
+.re-desc { font-size: 0.83rem; color: var(--ink-mid); line-height: 1.62; margin-bottom: 0.5rem; }
 
-  .education-timeline {
-    padding-left: 0;
-  }
+.resume-pills { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.resume-pill {
+  font-size: 0.66rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 0.1rem 0.4rem;
+  color: var(--ink-lt);
+}
 
-  .education-type-course,
-  .education-type-degree,
-  .education-type-school {
-    width: 100%;
-  }
+.edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.edu-card {
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 1rem 1.1rem;
+  background: rgba(255,255,255,0.35);
+}
+.edu-prog { font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 400; color: var(--ink); margin-bottom: 0.15rem; }
+.edu-inst { font-size: 0.78rem; color: var(--ink-lt); margin-bottom: 0.1rem; }
+.edu-date { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--ink-lt); }
+
+/* ─── Footer ─────────────────────────────────── */
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding: 1.2rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.7rem;
+  color: var(--ink-lt);
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.footer-links { display: flex; gap: 1.5rem; list-style: none; }
+
+/* ─── Responsive ─────────────────────────────── */
+@media (max-width: 700px) {
+  .home-intro,
+  .domain-grid-wrap,
+  .home-footnote,
+  .home-about,
+  .inner-page { padding-left: 1.2rem; padding-right: 1.2rem; }
+
+  .domain-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .card-hero, .card-sm-a, .card-sm-b, .card-wide { grid-column: 1; grid-row: auto; }
+  .card-hero .card-visual { height: 200px; }
+
+  .history-feature { grid-template-columns: 1fr; }
+  .history-feature-body { padding: 1.2rem; }
+
+  .work-entry { grid-template-columns: 1fr; gap: 0.3rem; }
+  .we-date, .we-tag { display: inline; margin-right: 0.5rem; }
+
+  .book-grid { grid-template-columns: repeat(2, 1fr); }
+  .resume-entry { grid-template-columns: 1fr; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .design-grid { grid-template-columns: 1fr; }
+  .design-cell:nth-child(1),
+  .design-cell:nth-child(2),
+  .design-cell:nth-child(3) { grid-column: 1; grid-row: auto; }
+  .home-name { font-size: 1.8rem; }
 }
